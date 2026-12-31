@@ -119,7 +119,16 @@ export default function OrderDetailPage() {
           </Fact>
           <Fact label="Email" value={order.email || '—'} />
           <Fact label="Phone" value={order.phone || '—'} />
-          <Fact label="Payment" value={order.paymentMethod || 'COD'} />
+          <Fact label="Payment" value={order.paymentMethod === 'ON REQUEST' ? 'On request: confirm the price with the customer' : order.paymentMethod || 'COD'} />
+          <Fact
+            label="Deliver to"
+            value={
+              order.shippingAddress
+                ? `${order.shippingAddress.street}, ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.pincode}`
+                : '—'
+            }
+          />
+          <Fact label="Delivery" value={order.deliveryMethod || '—'} />
           <Fact label="Coupon" value={order.couponCode || '—'} />
           <Fact label="Source" value={order.source || '—'} />
           <Fact label="Items" value={String(order.itemCount)} />
@@ -148,7 +157,7 @@ export default function OrderDetailPage() {
                   </p>
                   {item.brandingText ? <p className="font-body text-[13px] text-muted">{item.brandingText}</p> : null}
                 </div>
-                <p className="font-display text-[13px] font-bold">{money(item.lineTotal)}</p>
+                <p className="font-display text-[13px] font-bold">{item.needsQuote ? 'To be priced' : money(item.lineTotal)}</p>
               </li>
             ))}
           </ul>

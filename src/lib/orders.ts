@@ -77,10 +77,17 @@ export const orderItemSummary = (items: OrderItem[] = []): string => {
   return `${primary} + ${extra} more`;
 };
 
-export const orderTotals = (order: Pick<Order, 'subtotal' | 'discount' | 'gst' | 'total'>) => [
+type OrderTotalsInput = Pick<
+  Order,
+  'subtotal' | 'discount' | 'gst' | 'total' | 'accountDiscount' | 'charges' | 'taxLabel' | 'taxRate'
+>;
+
+export const orderTotals = (order: OrderTotalsInput) => [
   { label: 'Subtotal', value: money(order.subtotal) },
-  { label: 'Discount', value: money(order.discount) },
-  { label: 'GST', value: money(order.gst) },
+  ...(order.accountDiscount ? [{ label: 'Login discount', value: `−${money(order.accountDiscount)}` }] : []),
+  ...(order.discount ? [{ label: 'Coupon', value: `−${money(order.discount)}` }] : []),
+  ...order.charges.map((charge) => ({ label: charge.label, value: money(charge.amount) })),
+  { label: order.taxRate === null ? order.taxLabel : `${order.taxLabel} (${order.taxRate}%)`, value: money(order.gst) },
   { label: 'Total', value: money(order.total) },
 ];
 

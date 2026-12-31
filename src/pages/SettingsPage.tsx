@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import BusyOverlay from '../components/BusyOverlay.tsx';
+import StoreSettingsCard from '../components/StoreSettingsCard.tsx';
 import { IconPencil, IconTrash } from '../components/icons.tsx';
 import { useRemoveMember, useRoles, useSaveMember, useTeam } from '../hooks/useAccess.ts';
 import type { MemberWrite } from '../api/access.ts';
@@ -58,6 +59,8 @@ export default function SettingsPage() {
           {notice}
         </p>
       ) : null}
+
+      <StoreSettingsCard />
 
       <div className={cardClass}>
         <div className="flex flex-wrap items-center justify-between gap-3">
