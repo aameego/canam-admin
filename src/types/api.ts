@@ -175,6 +175,7 @@ export type OrderItem = {
   unitPrice: number;
   lineTotal: number;
   isCustomBranding: boolean;
+  needsQuote: boolean;
   brandingText: string;
   additionalInstruction: string;
   artworkUrl: string;
@@ -192,7 +193,13 @@ export type Order = {
   itemCount: number;
   subtotal: number;
   discount: number;
+  accountDiscount: number;
+  charges: { label: string; amount: number }[];
   gst: number;
+  taxLabel: string;
+  taxRate: number | null;
+  deliveryMethod: string;
+  shippingAddress: { label: string; street: string; city: string; state: string; pincode: string } | null;
   total: number;
   couponId: string | null;
   couponCode: string | null;
@@ -278,4 +285,17 @@ export type CustomerListParams = {
   page?: number;
   limit?: number;
   range?: '30d' | '';
+};
+
+export type StoreSettings = {
+  taxLabel: string;
+  taxRate: number;
+  loginDiscountPercent: number;
+  deliveryOptions: { label: string; note: string; amount: number; freeAbove: number | null }[];
+  charges: { label: string; type: 'fixed' | 'percent'; value: number }[];
+  codEnabled: boolean;
+  requestEnabled: boolean;
+  returnsEnabled: boolean;
+  returnDays: number;
+  returnPolicy: string;
 };

@@ -25,6 +25,7 @@ const item = (overrides: Partial<OrderItem> = {}): OrderItem => ({
   unitPrice: 31,
   lineTotal: 62,
   isCustomBranding: false,
+  needsQuote: false,
   brandingText: '',
   additionalInstruction: '',
   artworkUrl: '',
@@ -54,9 +55,13 @@ describe('order labels', () => {
   });
 
   it('exposes money totals and a non-zero chart floor', () => {
-    const totals = orderTotals({ subtotal: 62, discount: 0, gst: 3.1, total: 65.1 });
-    assert.equal(totals[3]?.label, 'Total');
-    assert.match(totals[3]?.value ?? '', /65\.10/);
+    const order = { subtotal: 62, discount: 0, accountDiscount: 0, charges: [], gst: 3.1, taxLabel: 'GST', taxRate: 5, total: 65.1 };
+    assert.deepEqual(orderTotals(order).map((row) => row.label), ['Subtotal', 'GST (5%)', 'Total']);
+    assert.match(orderTotals(order).at(-1)?.value ?? '', /65\.10/);
+    assert.deepEqual(
+      orderTotals({ ...order, accountDiscount: 3, discount: 2, charges: [{ label: 'Freight', amount: 25 }] }).map((row) => row.label),
+      ['Subtotal', 'Login discount', 'Coupon', 'Freight', 'GST (5%)', 'Total'],
+    );
     assert.equal(chartBarHeight(0, 10), 4);
     assert.equal(chartBarHeight(10, 10), 72);
     assert.equal(chartBarHeight(5, 0), 4);
